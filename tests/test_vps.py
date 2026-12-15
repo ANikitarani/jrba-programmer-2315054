@@ -28,6 +28,11 @@ def test_chargeable_weight_uses_maximum():
     assert billing.chargeable_weight(7.2, 10, 10, 10) == 8
 
 
+def test_parse_amount_handles_rs_and_commas():
+    assert billing.parse_amount("Rs 1,250") == 1250
+    assert billing.parse_amount(" 980 ") == 980
+
+
 def test_summary_command(capsys):
     assert vps.main(["summary", "data/bookings.csv"]) == 0
     assert "Valid bookings: 11" in capsys.readouterr().out
