@@ -33,6 +33,13 @@ def test_parse_amount_handles_rs_and_commas():
     assert billing.parse_amount(" 980 ") == 980
 
 
+def test_discount_percent_uses_inclusive_thresholds():
+    assert billing.discount_percent(4999) == 0
+    assert billing.discount_percent(5000) == 5
+    assert billing.discount_percent(19999) == 5
+    assert billing.discount_percent(20000) == 10
+
+
 def test_summary_command(capsys):
     assert vps.main(["summary", "data/bookings.csv"]) == 0
     assert "Valid bookings: 11" in capsys.readouterr().out
