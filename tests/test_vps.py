@@ -40,6 +40,12 @@ def test_discount_percent_uses_inclusive_thresholds():
     assert billing.discount_percent(20000) == 10
 
 
+def test_add_line_uses_fresh_list_when_no_lines_given():
+    billing.add_line("Parcel VPS1001", 100)
+    second = billing.add_line("Parcel VPS1002", 90)
+    assert second == [{"description": "Parcel VPS1002", "amount": 90}]
+
+
 def test_summary_command(capsys):
     assert vps.main(["summary", "data/bookings.csv"]) == 0
     assert "Valid bookings: 11" in capsys.readouterr().out
