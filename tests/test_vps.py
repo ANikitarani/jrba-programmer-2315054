@@ -23,6 +23,11 @@ def test_round_up_kg_rounds_up():
     assert billing.round_up_kg(2.3) == 3
 
 
+def test_chargeable_weight_uses_maximum():
+    assert billing.chargeable_weight(2, 40, 30, 20) == 5
+    assert billing.chargeable_weight(7.2, 10, 10, 10) == 8
+
+
 def test_summary_command(capsys):
     assert vps.main(["summary", "data/bookings.csv"]) == 0
     assert "Valid bookings: 11" in capsys.readouterr().out

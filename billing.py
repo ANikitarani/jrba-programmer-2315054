@@ -8,10 +8,11 @@ def round_up_kg(weight_kg):
     """Round a weight UP to the next whole kg. The minimum is 1 kg."""
     kg = math.ceil(weight_kg)
     return max(kg, 1)
+# AI-assisted (Codex), checked by me
 def chargeable_weight(actual_kg, length_cm, width_cm, height_cm):
     """Return the HIGHER of the actual weight and the volumetric weight, rounded up."""
     volumetric = length_cm * width_cm * height_cm / VOLUMETRIC_DIVISOR
-    return round_up_kg(min(actual_kg, volumetric))
+    return round_up_kg(max(actual_kg, volumetric))
 def parse_amount(text):
     """Turn text such as 'Rs 1,250' or ' 980 ' into the whole number 1250 or 980."""
     cleaned = text.replace("Rs", "").strip()
